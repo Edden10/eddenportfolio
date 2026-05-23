@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  
+  <!-- Force browser to always load fresh version - prevents caching issues -->
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  
+  <title>Edden Dawn Marie Guzman - Portfolio</title>
+  <meta content="" name="description">
+  <meta content="" name="keywords">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File with version to force refresh -->
+  <link href="assets/css/main.css?v=20250430" rel="stylesheet">
+
+  <!-- =======================================================
+  * Template Name: iPortfolio
+  * Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
+  * Updated: Jun 29 2024 with Bootstrap v5.3.3
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+  ======================================================== -->
+  
+  <style>
+    /* Additional inline CSS to ensure images are small and uniform */
+    .portfolio-content {
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      border-radius: 8px;
+    }
+    
+    .portfolio-content img {
+      width: 180px !important;
+      height: 140px !important;
+      min-width: 140px !important;
+      max-width: 180px !important;
+      object-fit: cover !important;
+      object-position: center center !important;
+      transition: transform 0.3s ease;
+      display: inline-block !important;
+      margin: 0 auto !important;
+      border-radius: 8px;
+    }
+    
+    @media (max-width: 768px) {
+      .portfolio-content img {
+        width: 130px !important;
+        height: 100px !important;
+        max-width: 130px !important;
+      }
+    }
+    
+    .portfolio-content:hover img {
+      transform: scale(1.05);
+    }
+    
+    .portfolio-content .portfolio-info {
+      opacity: 0;
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      transition: all ease-in-out 0.3s;
+      background: rgba(0, 0, 0, 0.7);
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .portfolio-content:hover .portfolio-info {
+      opacity: 1;
+    }
+    
+    .portfolio-content .portfolio-info h4 {
+      font-size: 12px;
+      padding: 5px 10px;
+      font-weight: 500;
+      color: #ffffff;
+      display: inline-block;
+      background-color: #149ddd;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    
+    .portfolio-content .portfolio-info .preview-link,
+    .portfolio-content .portfolio-info .details-link {
+      font-size: 18px;
+      color: #fff;
+      transition: 0.3s;
+      background: rgba(0,0,0,0.5);
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 3px;
+    }
+    
+    .portfolio-content .portfolio-info .preview-link:hover,
+    .portfolio-content .portfolio-info .details-link:hover {
+      color: #149ddd;
+      background: rgba(255,255,255,0.9);
+    }
+    
+    /* Certificates section custom styling */
+    .certificates-section {
+      background: #f8f9fa;
+      padding: 60px 0;
+    }
+    
+    .certificate-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+    }
+    
+    .certificate-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+    }
+    
+    .certificate-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .certificate-body {
+      padding: 1.2rem;
+      text-align: center;
+    }
+    
+    .certificate-body h5 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #173b6c;
+    }
+    
+    .certificate-body p {
+      font-size: 0.75rem;
+      color: #6c757d;
+      margin-bottom: 0;
+    }
+    
+    .certificate-links {
+      margin-top: 10px;
+    }
+    
+    .certificate-links .btn-sm {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.7rem;
+      margin: 0 3px;
+      border-radius: 20px;
+    }
+    
+    @media (max-width: 768px) {
+      .certificate-img {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header dark-background d-flex flex-column">
+    <i class="header-toggle d-xl-none bi bi-list"></i>
+
+    <div class="profile-img">
+      <img src="assets/img/me.jpg" alt="" class="img-fluid rounded-circle">
+    </div>
+
+    <a href="index.html" class="logo d-flex align-items-center justify-content-center">
+      <h1 class="sitename">Edden Dawn Marie Guzman</h1>
+    </a>
+
+    <div class="social-links text-center">
+      <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+      <a href="https://web.facebook.com/lee.hyensun.566" class="facebook"><i class="bi bi-facebook"></i></a>
+      <a href="https://www.instagram.com/dendon_marie/" class="instagram"><i class="bi bi-instagram"></i></a>
+      <a href="#" class="google-plus"><i class="bi bi-skype"></i></a>
+    </div>
+
+    <nav id="navmenu" class="navmenu">
+      <ul>
+        <li><a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
+        <li><a href="#about"><i class="bi bi-person navicon"></i> About</a></li>
+        <li><a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
+        <li><a href="#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
+        <li><a href="#certificates"><i class="bi bi-award navicon"></i> Certificates</a></li>
+        <li><a href="#services"><i class="bi bi-hdd-stack navicon"></i> Services</a></li>
+        <li class="dropdown"><a href="#"><i class="bi bi-menu-button navicon"></i> <span>Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+          <ul>
+            <li><a href="#">Dropdown 1</a></li>
+            <li class="dropdown"><a href="#"><span>Deep Dropdown</span> <i class="bi bi-chevron-down toggle-dropdown"></i></a>
+              <ul>
+                <li><a href="#">Deep Dropdown 1</a></li>
+                <li><a href="#">Deep Dropdown 2</a></li>
+                <li><a href="#">Deep Dropdown 3</a></li>
+                <li><a href="#">Deep Dropdown 4</a></li>
+                <li><a href="#">Deep Dropdown 5</a></li>
+              </ul>
+            </li>
+            <li><a href="#">Dropdown 2</a></li>
+            <li><a href="#">Dropdown 3</a></li>
+            <li><a href="#">Dropdown 4</a></li>
+          </ul>
+        </li>
+        <li><a href="#contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
+      </ul>
+    </nav>
+
+  </header>
+
+  <main class="main">
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section dark-background">
+      <img src="assets/img/my-profile-img2.jpg" alt="" data-aos="fade-in" class="">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <h2>Edden Dawn Marie Guzman</h2>
+        <p>I'm <span class="typed" data-typed-items="Designer, Developer, Photographer, Dancer">Designer</span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span><span class="typed-cursor typed-cursor--blink" aria-hidden="true"></span></p>
+      </div>
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+    <section id="about" class="about section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>About</h2>
+        <p></p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4 justify-content-center">
+          <div class="col-lg-4">
+            <img src="assets/img/ddendawn.jpg" class="img-fluid" alt="">
+          </div>
+          <div class="col-lg-8 content">
+            <h2>Designer &amp; Web Developer.</h2>
+            <p class="fst-italic py-3"></p>
+            <div class="row">
+              <div class="col-lg-6">
+                <ul>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Birthday:</strong> <span>17 October 2004</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Website:</strong> <span>www.eddendawn.com</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Phone:</strong> <span>+63 945 109 477</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>City:</strong> <span>Purok 5-A Sunnybrook, Pob. Alicia, Bohol</span></li>
+                </ul>
+              </div>
+              <div class="col-lg-6">
+                <ul>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Age:</strong> <span>21</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Degree:</strong> <span>BSCPE</span></li>
+                  <li><i class="bi bi-chevron-right"></i> <strong>Email:</strong> <span>eddenguzman03email.com</span></li>
+                </ul>
+              </div>
+            </div>
+            <p class="py-3"></p>
+          </div>
+        </div>
+      </div>
+    </section><!-- /About Section -->
+
+    <!-- Stats Section -->
+    <section id="stats" class="stats section">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item">
+              <i class="bi bi-emoji-smile"></i>
+              <span data-purecounter-start="0" data-purecounter-end="500" data-purecounter-duration="1" class="purecounter"></span>
+              <p><strong>Happy Clients</strong> <span></span></p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item">
+              <i class="bi bi-journal-richtext"></i>
+              <span data-purecounter-start="0" data-purecounter-end="10" data-purecounter-duration="1" class="purecounter"></span>
+              <p><strong>Projects</strong> <span></span></p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item">
+              <i class="bi bi-headset"></i>
+              <span data-purecounter-start="0" data-purecounter-end="13" data-purecounter-duration="1" class="purecounter"></span>
+              <p><strong>Hours Of Support</strong> <span></span></p>
+            </div>
+          </div>
+          <div class="col-lg-3 col-md-6">
+            <div class="stats-item">
+              <i class="bi bi-people"></i>
+              <span data-purecounter-start="0" data-purecounter-end="32" data-purecounter-duration="1" class="purecounter"></span>
+              <p><strong>Hard Workers</strong> <span></span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Stats Section -->
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Skills</h2>
+        <p></p>
+      </div>
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row skills-content skills-animation">
+          <div class="col-lg-6">
+            <div class="progress">
+              <span class="skill"><span>HTML</span> <i class="val">100%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>CSS</span> <i class="val">60%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>JavaScript</span> <i class="val">55%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="progress">
+              <span class="skill"><span>PHP</span> <i class="val">40%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>WordPress/CMS</span> <i class="val">30%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <div class="progress">
+              <span class="skill"><span>Photoshop</span> <i class="val">55%</i></span>
+              <div class="progress-bar-wrap">
+                <div class="progress-bar" role="progressbar" aria-valuenow="55" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Skills Section -->
+
+    <!-- Resume Section -->
+    <section id="resume" class="resume section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Resume</h2>
+        <p></p>
+      </div>
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+            <h3 class="resume-title">Summary</h3>
+            <div class="resume-item pb-0">
+              <h4>Edden Dawn Marie A. Guzman</h4>
+              <p><em></em></p>
+              <ul>
+                <li>Purok 5-A Sunnybrook, Poblacion, Alicia, Bohol</li>
+                <li>(09945109477)</li>
+                <li>eddenguzman03email.com</li>
+              </ul>
+            </div>
+            <h3 class="resume-title">Education</h3>
+            <div class="resume-item">
+              <h4>STEM</h4>
+              <h5>2021-2023</h5>
+              <p><em>Montessori Educational Learning Centre</em></p>
+            </div>
+            <div class="resume-item">
+              <h4>BSCPE</h4>
+              <h5>2023-Present</h5>
+              <p><em>University of Bohol</em></p>
+            </div>
+          </div>
+          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
+            <h3 class="resume-title">Professional Experience</h3>
+            <div class="resume-item">
+              <h4>Graphic Designer</h4>
+              <h5>2023-Present</h5>
+              <p><em></em></p>
+              <ul>
+                <li>Led the design, development, and deployment of software solutions, focusing on user interface, system architecture, and application performance.</li>
+              </ul>
+            </div>
+            <div class="resume-item">
+              <h4>Graphic Design Specialist</h4>
+              <h5>2023-Present</h5>
+              <p><em></em></p>
+              <ul>
+                <li>Developed numerous software features and tools, including dashboards, APIs, automation scripts, and user-facing applications.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Resume Section -->
+
+    <!-- Portfolio Section - Projects Gallery -->
+    <section id="portfolio" class="portfolio section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Portfolio</h2>
+        <p>Academic projects and technical works</p>
+      </div>
+
+      <div class="container">
+        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+          <ul class="portfolio-filters isotope-filters" data-aos="fade-up" data-aos-delay="100">
+            <li data-filter="*" class="filter-active">All</li>
+            <li data-filter=".filter-app">Numerical Methods</li>
+            <li data-filter=".filter-product">Software Design</li>
+            <li data-filter=".filter-branding">Drafting and Design</li>
+            <li data-filter=".filter-books">Robotics</li>
+          </ul>
+
+          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="200">
+            
+            <!-- Numerical Methods 1 -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/numerical.jpg" class="img-fluid" alt="Numerical Methods 1">
+                <div class="portfolio-info">
+                  <h4>Numerical Methods 1</h4>
+                  <a href="assets/img/portfolio/numerical.jpg" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="https://github.com/Edden10/Numerical-Methods" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Software Design 1 -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/Software-Design (1).webp" class="img-fluid" alt="Software Design 1">
+                <div class="portfolio-info">
+                  <h4>Software Design 1</h4>
+                  <a href="assets/img/portfolio/Software-Design (1).webp" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="#" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Drafting and Design 1 - Sumobot -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-branding">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/sumobot.jpg" class="img-fluid" alt="Sumobot">
+                <div class="portfolio-info">
+                  <h4>Drafting and Design 1</h4>
+                  <a href="assets/img/portfolio/sumo.mp4" data-gallery="portfolio-gallery-branding" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="#" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Drafting and Design 3 -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/drafting.jpg" class="img-fluid" alt="Drafting and Design 3">
+                <div class="portfolio-info">
+                  <h4>Drafting and Design 3</h4>
+                  <a href="assets/img/portfolio/sumobot.jpg" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="https://github.com/Edden10/Sumobot-And-Hockeybot" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Numerical Methods 2 -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/numeric1.jpg" class="img-fluid" alt="Numerical Methods 2">
+                <div class="portfolio-info">
+                  <h4>Numerical Methods 2</h4>
+                  <a href="https://www.youtube.com/embed/h5JUuAqgQF8" class="glightbox preview-link" data-gallery="portfolio-gallery-app" data-type="video"><i class="bi bi-zoom-in"></i></a>
+                  <a href="#" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Software Design 2 -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-product">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/Software.png" class="img-fluid" alt="Software Design 2">
+                <div class="portfolio-info">
+                  <h4>Software Design 2</h4>
+                  <a href="assets/img/portfolio/pcb.jpg" data-gallery="portfolio-gallery-product" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="#" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- PCB Design -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/pcb.jpg" class="img-fluid" alt="PCB Design">
+                <div class="portfolio-info">
+                  <h4>Drafting and Design 2</h4>
+                  <p>3-bit Binary Calculator and Traffic Light</p>
+                  <a href="assets/img/portfolio/books-2.jpg" data-gallery="portfolio-gallery-book" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="#" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- MATLAB Project -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-app">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/matlab.jpg" class="img-fluid" alt="MATLAB Project">
+                <div class="portfolio-info">
+                  <h4>MATLAB</h4>
+                  <a href="assets/img/increment.jpg" data-gallery="portfolio-gallery-app" class="glightbox preview-link"><i class="bi bi-zoom-in"></i></a>
+                  <a href="https://youtube.com/embed/V3QuIQIp8zM" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sumobot and Hockeybot Video -->
+            <div class="col-lg-4 col-md-6 portfolio-item isotope-item filter-books">
+              <div class="portfolio-content h-100">
+                <img src="assets/img/portfolio/sumobot.jpg" class="img-fluid" alt="Sumobot and Hockeybot">
+                <div class="portfolio-info">
+                  <h4>Sumobot and Hockeybot</h4>
+                  <a href="https://www.youtube.com/embed/CRlJ0ZZSedw" class="glightbox preview-link" data-gallery="portfolio-gallery-app" data-type="video"><i class="bi bi-zoom-in"></i></a>
+                  <a href="https://youtube.com/shorts/CRlJ0ZZSedw" class="details-link"><i class="bi bi-link-45deg"></i></a>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- End isotope-container -->
+        </div><!-- End isotope-layout -->
+      </div><!-- End container -->
+    </section><!-- End Portfolio Section -->
+
+    <!-- CERTIFICATES SECTION - ONLY AUTHENTIC CERTIFICATES (PCB DESIGN REMOVED) -->
+    <section id="certificates" class="certificates-section">
+      <div class="container">
+        <div class="section-title" data-aos="fade-up">
+          <h2>Certificates & Achievements</h2>
+          <p>Recognitions, seminars, and workshops attended</p>
+        </div>
+        <div class="row gy-4" data-aos="fade-up" data-aos-delay="100">
+          
+          <!-- Certificate 1: Assembly Language Webinar -->
+          <div class="col-lg-4 col-md-6">
+            <div class="certificate-card">
+              <img src="assets/img/cert 8.png" class="certificate-img" alt="Assembly Language Certificate" onerror="this.src='https://placehold.co/400x300/149ddd/white?text=Certificate'">
+              <div class="certificate-body">
+                <h5>Low-Level Control: Programming Arduino Using Assembly Language</h5>
+                <p>Webinar Participant | May 2, 2026 | COMPESA-UB</p>
+                <div class="certificate-links">
+                  <a href="assets/img/cert 8.png" class="btn btn-primary btn-sm glightbox" data-gallery="cert-gallery">View</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Certificate 2: Machine Learning Models Appreciation -->
+          <div class="col-lg-4 col-md-6">
+            <div class="certificate-card">
+              <img src="assets/img/cert 4.jpg" class="certificate-img" alt="Machine Learning Certificate" onerror="this.src='https://placehold.co/400x300/149ddd/white?text=Certificate'">
+              <div class="certificate-body">
+                <h5>Building Machine Learning Models with TensorFlow/Keras</h5>
+                <p>Certificate of Appreciation | April 24, 2026</p>
+                <div class="certificate-links">
+                  <a href="assets/img/cert 4.jpg" class="btn btn-primary btn-sm glightbox" data-gallery="cert-gallery">View</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Certificate 3: PCB Design Seminar Workshop -->
+          <div class="col-lg-4 col-md-6">
+            <div class="certificate-card">
+              <img src="assets/img/cert 5 (1).jpg" class="certificate-img" alt="PCB Design Certificate" onerror="this.src='https://placehold.co/400x300/149ddd/white?text=Certificate'">
+              <div class="certificate-body">
+                <h5>PCB Design Seminar Workshop</h5>
+                <p>Participant | February 22, 2025 | UB IRC, Tagbilaran</p>
+                <div class="certificate-links">
+                  <a href="assets/img/cert 5 (1).jpg" class="btn btn-primary btn-sm glightbox" data-gallery="cert-gallery">View</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Certificate 4: Portfolio Workshop -->
+          <div class="col-lg-4 col-md-6">
+            <div class="certificate-card">
+              <img src="assets/img/cert 6.jpg" class="certificate-img" alt="Portfolio Workshop Certificate" onerror="this.src='https://placehold.co/400x300/149ddd/white?text=Certificate'">
+              <div class="certificate-body">
+                <h5>In Preparation for Your Future: Portfolio Workshop</h5>
+                <p>Participant | February 24, 2024 | UB IRC</p>
+                <div class="certificate-links">
+                  <a href="assets/img/cert 6.jpg" class="btn btn-primary btn-sm glightbox" data-gallery="cert-gallery">View</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Certificate 5: Teachers Day Recognition -->
+          <div class="col-lg-4 col-md-6">
+            <div class="certificate-card">
+              <img src="assets/img/cert 7.jpg" class="certificate-img" alt="Teachers Day Certificate" onerror="this.src='https://placehold.co/400x300/149ddd/white?text=Certificate'">
+              <div class="certificate-body">
+                <h5>Teachers Day 2025 - Attendance Committee</h5>
+                <p>Certificate of Recognition | October 3, 2025 | UB Quadrangle</p>
+                <div class="certificate-links">
+                  <a href="assets/img/cert 7.jpg" class="btn btn-primary btn-sm glightbox" data-gallery="cert-gallery">View</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section><!-- End Certificates Section -->
+
+    <!-- Services Section -->
+    <section id="services" class="services section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Services</h2>
+        <p></p>
+      </div>
+      <div class="container">
+        <div class="row gy-4">
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="100">
+            <div class="icon flex-shrink-0"><i class="bi bi-briefcase"></i></div>
+            <div>
+              <h4 class="title"><a href="#" class="stretched-link">Web Design</a></h4>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="200">
+            <div class="icon flex-shrink-0"><i class="bi bi-card-checklist"></i></div>
+            <div>
+              <h4 class="title"><a href="#" class="stretched-link">Family Tree System</a></h4>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="300">
+            <div class="icon flex-shrink-0"><i class="bi bi-bar-chart"></i></div>
+            <div>
+              <h4 class="title"><a href="#" class="stretched-link">JavaScript</a></h4>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="400">
+            <div class="icon flex-shrink-0"><i class="bi bi-binoculars"></i></div>
+            <div>
+              <h4 class="title"><a href="#" class="stretched-link">Bookstore Management System</a></h4>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="500">
+            <div class="icon flex-shrink-0"><i class="bi bi-brightness-high"></i></div>
+            <div>
+              <h4 class="title"><a href="#" class="stretched-link">Pharmacy Management System</a></h4>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6 service-item d-flex" data-aos="fade-up" data-aos-delay="600">
+            <div class="icon flex-shrink-0"><i class="bi bi-calendar4-week"></i></div>
+            <div>
+              <h4 class="title"><a href="#" class="stretched-link">HTML Project</a></h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Services Section -->
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section light-background">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Testimonials</h2>
+        <p>Here's what clients and collaborators have said about working with me.</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": "auto",
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              },
+              "breakpoints": {
+                "320": {
+                  "slidesPerView": 1,
+                  "spaceBetween": 40
+                },
+                "1200": {
+                  "slidesPerView": 3,
+                  "spaceBetween": 1
+                }
+              }
+            }
+          </script>
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>"A clean and efficient architecture ensures reliable performance and maintainability. Whether handling hardware-level protocols or frontend interactions, adaptability and clarity drive seamless integration."</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="assets/img/anggkol.jpg" class="testimonial-img" alt="">
+                <h3>Clifford Clint Amila</h3>
+                <h4>Hardware Engineer &amp; Web Developer</h4>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>"I focus on writing efficient, maintainable code while minimizing bugs and performance issues. I prioritize clean architecture, reusable components, and scalable solutions."</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="assets/img/jean.jpg" class="testimonial-img" alt="">
+                <h3>Jean Mae Beronio</h3>
+                <h4>Software Engineer</h4>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>"I focus on delivering clean, efficient code with minimal overhead, ensuring high performance and maintainability. I value collaboration, follow best practices, and continuously improve."</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="assets/img/rian.jpg" class="testimonial-img" alt="">
+                <h3>Aldrin Rian Cael</h3>
+                <h4>Software Engineer</h4>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>"You've demonstrated impressive progress and determination—keep up the great work, and success will follow. Don't be afraid to make mistakes—each one is a step toward mastering your craft."</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="assets/img/sir vj.jpg" class="testimonial-img" alt="">
+                <h3>Victor John Anunciado</h3>
+                <h4>Instructor & Professional Computer Engineer</h4>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="testimonial-item">
+                <p>
+                  <i class="bi bi-quote quote-icon-left"></i>
+                  <span>"Your ability to grasp complex concepts and apply them effectively sets you apart—keep pushing forward. Your work ethic and curiosity are exactly what this field needs."</span>
+                  <i class="bi bi-quote quote-icon-right"></i>
+                </p>
+                <img src="assets/img/maam babes.jpg" class="testimonial-img" alt="">
+                <h3>Liduvina Namocatcat</h3>
+                <h4>Instructor & Professional Computer Engineer</h4>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-pagination"></div>
+        </div>
+      </div>
+    </section><!-- /Testimonials Section -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contact</h2>
+        <p>"Contact" refers to the act of communicating or establishing a connection with someone or something.</p>
+      </div>
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+          <div class="col-lg-5">
+            <div class="info-wrap">
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="200">
+                <i class="bi bi-geo-alt flex-shrink-0"></i>
+                <div>
+                  <h3>Address</h3>
+                  <p>A108 CPG Street, Tagbilaran City</p>
+                </div>
+              </div>
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="300">
+                <i class="bi bi-telephone flex-shrink-0"></i>
+                <div>
+                  <h3>Call Us</h3>
+                  <p>+63 994 510 9477</p>
+                </div>
+              </div>
+              <div class="info-item d-flex" data-aos="fade-up" data-aos-delay="400">
+                <i class="bi bi-envelope flex-shrink-0"></i>
+                <div>
+                  <h3>Email Us</h3>
+                  <p>eddenguzman03email.com</p>
+                </div>
+              </div>
+              <a href="https://www.google.com/maps/place/Alicia+Backpackers+Inn/@9.8876228,124.4448751,3a,75y,228.02h,85.73t/data=!3m7!1e1!3m5!1sOc3IO-EEwcZtyzYY8xoznQ!2e0!6shttps:%2F%2Fstreetviewpixels-pa.googleapis.com%2Fv1%2Fthumbnail%3Fcb_client%3Dmaps_sv.tactile%26w%3D900%26h%3D600%26pitch%3D4.273823301274248%26panoid%3DOc3IO-EEwcZtyzYY8xoznQ%26yaw%3D228.01540337877344!7i16384!8i8192!4m6!3m5!1s0x33aa076adff6a901:0x19a4d7c57edc83d7!8m2!3d9.8916179!4d124.4436038!16s%2Fg%2F11gjw1kpz7?entry=ttu&g_ep=EgoyMDI1MDUyMS4wIKXMDSoASAFQAw%3D%3D">Open Map <i class="bi bi-arrow-right ms-2"></i></a>
+              <img src="assets/img/map1.png" width="370" height="300" alt="Map">
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+              <div class="row gy-4">
+                <div class="col-md-6">
+                  <label for="name-field" class="pb-2">Your Name</label>
+                  <input type="text" name="name" id="name-field" class="form-control" required="">
+                </div>
+                <div class="col-md-6">
+                  <label for="email-field" class="pb-2">Your Email</label>
+                  <input type="email" class="form-control" name="email" id="email-field" required="">
+                </div>
+                <div class="col-md-12">
+                  <label for="subject-field" class="pb-2">Subject</label>
+                  <input type="text" class="form-control" name="subject" id="subject-field" required="">
+                </div>
+                <div class="col-md-12">
+                  <label for="message-field" class="pb-2">Message</label>
+                  <textarea class="form-control" name="message" rows="10" id="message-field" required=""></textarea>
+                </div>
+                <div class="col-md-12 text-center">
+                  <div class="loading">Loading</div>
+                  <div class="error-message"></div>
+                  <div class="sent-message">Your message has been sent. Thank you!</div>
+                  <button type="submit">Send Message</button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section><!-- /Contact Section -->
+
+  </main>
+
+  <footer id="footer" class="footer position-relative light-background">
+    <div class="container">
+      <div class="copyright text-center">
+        <p>© <span>Copyright</span> <strong class="px-1 sitename">EddenDawn</strong> <span>All Rights Reserved</span></p>
+      </div>
+      <div class="credits">
+        Designed by <a href="#">Edden</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/typed.js/typed.umd.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+  <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Main JS File with version to force refresh -->
+  <script src="assets/js/main.js?v=20250430"></script>
+  
+  <!-- Reinitialize glightbox for new certificates -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const lightbox = GLightbox({ selector: '.glightbox' });
+    });
+  </script>
+
+</body>
+
+</html>
+```
